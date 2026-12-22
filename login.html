@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to your Python Cafe account.">
+    <title>Log In | Python Cafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<header class="site-header">
+    <nav class="navbar">
+        <a class="brand" href="index.html" aria-label="Python Cafe home">
+            <span class="brand-mark" aria-hidden="true">☕</span>
+            <span>PYTHON <strong>CAFE</strong></span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="menu.html#menu">Menu</a>
+            <a class="nav-active" href="login.html" aria-current="page">Log in</a>
+        </div>
+    </nav>
+</header>
+
+<main class="auth-page">
+    <div class="auth-layout">
+        <aside class="auth-aside auth-aside-login">
+            <p class="eyebrow">A GOOD PLACE TO PRESS PAUSE</p>
+            <h1>Welcome<br>back.</h1>
+            <p>Your usual table, your favourite coffee, and a little time to slow down.</p>
+        </aside>
+
+        <section class="auth-panel" aria-labelledby="login-title">
+            <p class="eyebrow eyebrow-dark">YOUR CAFE ACCOUNT</p>
+            <h2 id="login-title">Log in</h2>
+            <p class="auth-intro">Sign in to continue to Python Cafe.</p>
+
+            <form class="auth-form" data-auth-form="login">
+                <label for="login-email">Email address</label>
+                <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+
+                <label for="login-password">Password</label>
+                <div class="password-field">
+                    <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+                    <button class="password-toggle" type="button" data-password-toggle="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+                </div>
+
+                <div class="auth-form-options">
+                    <label class="checkbox-label">
+                        <input id="remember-me" name="remember" type="checkbox">
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-primary auth-submit" type="submit">Log in <span aria-hidden="true">↗</span></button>
+                <p class="form-message" data-auth-message role="status" aria-live="polite"></p>
+            </form>
+
+            <p class="auth-switch">New to Python Cafe? <a href="register.html">Create an account</a></p>
+            <a class="auth-back-link" href="menu.html#menu">Continue browsing the menu</a>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <a class="brand brand-footer" href="index.html"><span class="brand-mark" aria-hidden="true">☕</span><span>PYTHON <strong>CAFE</strong></span></a>
+    <p>Made for coffee breaks and everything in between.</p>
+    <small>© 2026 Python Cafe</small>
+</footer>
+
+<script src="auth.js"></script>
+</body>
+</html>
