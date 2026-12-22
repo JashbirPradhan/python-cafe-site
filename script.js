@@ -77,7 +77,40 @@ const menu = [
 
 ];
 
-let cart = [];
+const CART_STORAGE_KEY = "python-cafe-cart";
+
+function loadCart() {
+    try {
+        const savedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+
+        if (!Array.isArray(savedCart)) {
+            return [];
+        }
+
+        return savedCart.flatMap(savedItem => {
+            const menuItem = menu.find(item => item.name === savedItem.name);
+            const quantity = Number(savedItem.quantity);
+
+            if (!menuItem || !Number.isInteger(quantity) || quantity <= 0) {
+                return [];
+            }
+
+            return [{ name: menuItem.name, price: menuItem.price, quantity }];
+        });
+    } catch {
+        return [];
+    }
+}
+
+function saveCart() {
+    try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {
+        // The menu still works when browser storage is unavailable.
+    }
+}
+
+let cart = loadCart();
 
 let quantities = Array(menu.length).fill(0);
 const paymentUpiId = "jashbir.p@ptyes";
@@ -244,6 +277,7 @@ function updateCart() {
     document.getElementById("total").innerText = total;
 
     document.getElementById("cart-count").innerText = count;
+    saveCart();
 
 }
 
@@ -278,7 +312,7 @@ function removeItem(index) {
 
 // Place Order
 
-function placeOrder() {
+async function placeOrder() {
 
     if (cart.length === 0) {
 
@@ -286,6 +320,21 @@ function placeOrder() {
 
         return;
 
+    }
+
+    let serverAvailable = false;
+    try {
+        const response = await fetch("/api/session", { cache: "no-store" });
+        serverAvailable = response.ok;
+    } catch {
+        serverAvailable = false;
+    }
+
+    if (!serverAvailable) {
+        const confirmation = document.getElementById("order-confirmation");
+        confirmation.innerHTML = "<h3>You're offline</h3><p>Your cart is saved on this device, but this order has not been sent. Reconnect before placing the order.</p>";
+        confirmation.hidden = false;
+        return;
     }
 
     const total = cart.reduce(
@@ -351,6 +400,7 @@ function placeOrder() {
 
     cart = [];
     quantities.fill(0);
+    saveCart();
 
     displayMenu();
     updateCart();

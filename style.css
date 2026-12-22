@@ -491,6 +491,52 @@ body {
     content: "";
 }
 
+.nav-logout {
+    padding: 10px 0;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 254, 250, .82);
+    font: 14px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+.nav-logout:hover {
+    color: var(--gold);
+}
+
+.app-install {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.install-app-button {
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--coral);
+    border-radius: 4px;
+    background: var(--coral);
+    color: white;
+    font: 600 12px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+.install-app-button:hover {
+    background: #c95538;
+}
+
+.install-app-button:disabled {
+    cursor: not-allowed;
+    opacity: .8;
+}
+
+.install-help {
+    max-width: 230px;
+    color: rgba(255, 254, 250, .82);
+    font-size: 11px;
+    line-height: 1.4;
+}
+
 .cart-badge {
     display: inline-grid;
     min-width: 20px;
@@ -1193,6 +1239,10 @@ select:focus-visible {
         font-size: 12px;
     }
 
+    .app-install {
+        align-self: flex-end;
+    }
+
     .home-hero {
         min-height: 570px;
         padding: 64px 7%;
@@ -1283,6 +1333,15 @@ select:focus-visible {
     .nav-links a {
         padding: 7px 0;
         font-size: 11px;
+    }
+
+    .app-install {
+        align-self: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .install-help {
+        max-width: 100%;
     }
 
     .home-hero {

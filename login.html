@@ -4,7 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sign in to your Python Cafe account.">
+    <meta name="theme-color" content="#193d34">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Python Cafe">
     <title>Log In | Python Cafe</title>
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/svg+xml" href="/icon.svg">
+    <link rel="apple-touch-icon" href="/icon.svg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -21,7 +28,12 @@
         <div class="nav-links">
             <a href="index.html">Home</a>
             <a href="menu.html#menu">Menu</a>
-            <a class="nav-active" href="login.html" aria-current="page">Log in</a>
+            <a class="nav-active" href="login.html" aria-current="page" data-auth-link>Log in</a>
+            <button class="nav-logout" type="button" data-logout hidden>Log out</button>
+        </div>
+        <div class="app-install">
+            <button class="install-app-button" type="button" data-install-app hidden>Install app</button>
+            <span class="install-help" data-install-help role="status" hidden></span>
         </div>
     </nav>
 </header>
@@ -39,7 +51,7 @@
             <h2 id="login-title">Log in</h2>
             <p class="auth-intro">Sign in to continue to Python Cafe.</p>
 
-            <form class="auth-form" data-auth-form="login">
+            <form class="auth-form" data-auth-form="login" method="post" action="/api/login">
                 <label for="login-email">Email address</label>
                 <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
 
@@ -57,7 +69,7 @@
                 </div>
 
                 <button class="btn btn-primary auth-submit" type="submit">Log in <span aria-hidden="true">↗</span></button>
-                <p class="form-message" data-auth-message role="status" aria-live="polite"></p>
+                    <p class="form-message" data-auth-message role="status" aria-live="polite"></p>
             </form>
 
             <p class="auth-switch">New to Python Cafe? <a href="register.html">Create an account</a></p>
@@ -73,5 +85,6 @@
 </footer>
 
 <script src="auth.js"></script>
+<script src="install.js"></script>
 </body>
 </html>
